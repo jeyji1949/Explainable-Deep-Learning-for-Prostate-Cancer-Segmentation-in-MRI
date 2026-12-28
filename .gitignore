@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+data/processed/*
+outputs/checkpoints/*
+*.nii
+*.nii.gz
+*.zip
+!**/.gitkeep
+venv/
+outputs/figures/*
+!outputs/figures/.gitkeep
