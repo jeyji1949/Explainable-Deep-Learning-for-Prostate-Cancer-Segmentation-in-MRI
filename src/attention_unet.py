@@ -25,7 +25,7 @@ class AttentionGate(nn.Module):
 
 
 class AttentionUNet(nn.Module):
-    def __init__(self, in_channels=3, channels=(32, 64, 128, 256, 512)):
+    def __init__(self, in_channels=3, out_channels=1, channels=(32, 64, 128, 256, 512)):
         super().__init__()
         self.encoders = nn.ModuleList()
         c_prev = in_channels
@@ -37,7 +37,7 @@ class AttentionUNet(nn.Module):
             self.ups.append(nn.ConvTranspose2d(c * 2, c, 2, stride=2))
             self.gates.append(AttentionGate(c, c))
             self.decoders.append(conv_block(c * 2, c))
-        self.head = nn.Conv2d(channels[0], 1, 1)
+        self.head = nn.Conv2d(channels[0], out_channels, 1)
 
     def forward(self, x):
         skips = []

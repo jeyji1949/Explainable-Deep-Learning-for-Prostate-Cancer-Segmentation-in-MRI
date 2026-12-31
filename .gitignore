@@ -11,3 +11,8 @@ outputs/checkpoints/*
 venv/
 outputs/figures/*
 !outputs/figures/.gitkeep
+
+# never commit patient images or the virtual environment
+outputs/figures/*
+venv/
+*.png
